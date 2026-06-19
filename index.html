@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>オセロ</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>オセロ</h1>
+      <p class="subtitle">AIと対戦。先手・後手は毎回ランダムです。</p>
+    </header>
+
+    <div class="controls">
+      <label class="level-select" for="aiLevel">
+        <span>AIレベル</span>
+        <select id="aiLevel">
+          <option value="1">1 — 初級（ランダム）</option>
+          <option value="2">2 — 初級＋（多く取る）</option>
+          <option value="3" selected>3 — 中級（位置を意識）</option>
+          <option value="4">4 — 上級（先読み2手）</option>
+          <option value="5">5 — 最強（先読み4手）</option>
+        </select>
+      </label>
+    </div>
+
+    <main class="main">
+      <aside class="panel panel-left">
+        <div class="score-card black active" id="blackCard">
+          <span class="disc disc-black"></span>
+          <div class="score-info">
+            <span class="player-label" id="blackLabel">黒</span>
+            <span class="player-role" id="blackRole"></span>
+            <span class="score-value" id="blackScore">2</span>
+          </div>
+        </div>
+      </aside>
+
+      <section class="board-wrap">
+        <div class="board" id="board" role="grid" aria-label="オセロ盤"></div>
+        <p class="status" id="status" aria-live="polite">対局準備中…</p>
+      </section>
+
+      <aside class="panel panel-right">
+        <div class="score-card white" id="whiteCard">
+          <span class="disc disc-white"></span>
+          <div class="score-info">
+            <span class="player-label" id="whiteLabel">白</span>
+            <span class="player-role" id="whiteRole"></span>
+            <span class="score-value" id="whiteScore">2</span>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      <button type="button" class="btn btn-secondary" id="hintBtn">ヒント</button>
+      <button type="button" class="btn btn-primary" id="resetBtn">新しいゲーム</button>
+    </footer>
+  </div>
+
+  <div class="modal hidden" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-content">
+      <h2 id="modalTitle">ゲーム終了</h2>
+      <p id="modalMessage"></p>
+      <button type="button" class="btn btn-primary" id="modalClose">もう一度プレイ</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
